@@ -1,0 +1,71 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p class="name">Hideki Kotsubo</p>
+      <p class="tagline">Full-Stack Web Developer</p>
+      <nav class="footer-links">
+        <a href="mailto:hideki.kotsubo@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/hideki-kotsubo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+12365911371">+1 236 591-1371</a>
+      </nav>
+      <p class="copy">&copy; {year} Hideki Kotsubo</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--navy);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 3rem 0 2rem;
+    margin-top: 6rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .copy {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    opacity: 0.5;
+  }
+</style>

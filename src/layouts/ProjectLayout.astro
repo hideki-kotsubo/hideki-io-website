@@ -1,0 +1,187 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  year_start: number;
+  year_end?: number;
+  client?: string;
+  industry: string;
+  tags: string[];
+  summary: string;
+  cover_image?: string;
+  status: 'active' | 'completed' | 'discontinued';
+}
+
+const {
+  title,
+  subtitle,
+  year_start,
+  year_end,
+  client,
+  industry,
+  tags,
+  summary,
+  cover_image,
+  status,
+} = Astro.props;
+
+const yearRange = year_end ? `${year_start} – ${year_end}` : `${year_start} – present`;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="project-page">
+
+    <div class="project-header">
+      <div class="container">
+        <a href="/#projects" class="back-link">← All Projects</a>
+
+        <div class="header-meta">
+          <span class="meta-year">{yearRange}</span>
+          <span class="meta-sep">·</span>
+          <span class="meta-industry">{industry}</span>
+          {client && (
+            <>
+              <span class="meta-sep">·</span>
+              <span class="meta-client">{client}</span>
+            </>
+          )}
+          {status === 'active' && <span class="meta-status status--active">Active</span>}
+          {status === 'discontinued' && <span class="meta-status status--disc">Discontinued</span>}
+        </div>
+
+        <h1 class="project-title">{title}</h1>
+        <p class="project-subtitle">{subtitle}</p>
+
+        <div class="tags">
+          {tags.map(tag => <span class="tag">{tag}</span>)}
+        </div>
+      </div>
+    </div>
+
+    {cover_image && (
+      <div class="cover-image container">
+        <img src={cover_image} alt={`${title} screenshot`} />
+      </div>
+    )}
+
+    <div class="project-body container">
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+
+  </article>
+</BaseLayout>
+
+<style>
+  .project-header {
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 3rem 0 2.5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-bottom: 1rem;
+  }
+
+  .meta-sep {
+    color: var(--gray-200);
+  }
+
+  .meta-year {
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+
+  .meta-industry {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .meta-status {
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-left: 0.25rem;
+  }
+
+  .status--active {
+    background: #c6f6d5;
+    color: #276749;
+  }
+
+  .status--disc {
+    background: #fed7d7;
+    color: #9b2c2c;
+  }
+
+  .project-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .project-subtitle {
+    font-size: 1.15rem;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-image {
+    margin-top: 2.5rem;
+  }
+
+  .cover-image img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .project-body {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (max-width: 640px) {
+    .project-title {
+      font-size: 1.8rem;
+    }
+
+    .project-header {
+      padding: 2rem 0 1.5rem;
+    }
+  }
+</style>

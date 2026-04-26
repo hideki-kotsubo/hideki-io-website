@@ -1,0 +1,200 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const allProjects = await getCollection('projects');
+
+const projects = allProjects.sort((a, b) => b.data.year_start - a.data.year_start);
+const featured = projects.filter(p => p.data.featured);
+const rest = projects.filter(p => !p.data.featured);
+---
+
+<BaseLayout title="Portfolio">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Hideki Kotsubo</h1>
+        <p class="tagline">Full-Stack Web Developer since 1999</p>
+        <p class="bio">
+          I'm a self-taught developer who has spent 25+ years building custom web systems —
+          from enterprise ERPs managing 400+ users, to real-time gaming platforms,
+          IoT-controlled meeting rooms, and distributed aviation competitions.
+          This site shows the work, not just the words.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-n">25+</span>
+            <span class="stat-l">Years</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">{allProjects.length}</span>
+            <span class="stat-l">Case Studies</span>
+          </div>
+          <div class="stat">
+            <span class="stat-n">100%</span>
+            <span class="stat-l">Custom Build</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  {featured.length > 0 && (
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-sub">The work I'm most proud of — each one a full case study.</p>
+        <div class="grid">
+          {featured.map(p => (
+            <ProjectCard
+              id={p.id}
+              title={p.data.title}
+              subtitle={p.data.subtitle}
+              year_start={p.data.year_start}
+              year_end={p.data.year_end}
+              industry={p.data.industry}
+              tags={p.data.tags}
+              summary={p.data.summary}
+              cover_image={p.data.cover_image}
+              status={p.data.status}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- All Other Projects -->
+  {rest.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title">All Projects</h2>
+        <div class="grid">
+          {rest.map(p => (
+            <ProjectCard
+              id={p.id}
+              title={p.data.title}
+              subtitle={p.data.subtitle}
+              year_start={p.data.year_start}
+              year_end={p.data.year_end}
+              industry={p.data.industry}
+              tags={p.data.tags}
+              summary={p.data.summary}
+              cover_image={p.data.cover_image}
+              status={p.data.status}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .hero-inner {
+    max-width: 760px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    margin-bottom: 0.4rem;
+    line-height: 1.1;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 1.5rem;
+  }
+
+  .bio {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--gray-700);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-n {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+  }
+
+  .stat-l {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    margin-top: 0.25rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 4rem 0 3rem;
+  }
+
+  .section--alt {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--gray-500);
+    margin-bottom: 2.5rem;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.75rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
