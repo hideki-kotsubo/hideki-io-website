@@ -58,7 +58,7 @@ The solution involved:
 - Applying a handicap calculation that adjusted recorded time based on the wind component along the course heading
 - Normalizing for altitude and air density (relevant at higher-elevation airfields)
 
-The algorithm was validated iteratively — I ran historical Red Bull Air Race data through it and compared the adjusted results against the original official results to calibrate the weights.
+The algorithm was validated iteratively against historical competition results to calibrate the weights.
 
 **Data validation**
 
